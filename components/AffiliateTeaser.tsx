@@ -7,28 +7,28 @@ const AffiliateTeaser: React.FC = () => {
       title: "Bhagavad Gita As It Is",
       price: "₹350",
       rating: 4.9,
-      image: "https://m.media-amazon.com/images/I/81tFRxATO+L._SY466_.jpg",
+      image: "/images/find-1.jpg",
       source: "Amazon"
     },
     {
       title: "Meditation Beads (Tulsi)",
       price: "₹199",
       rating: 4.5,
-      image: "https://m.media-amazon.com/images/I/71wLpQ0aV+L._SY300_SX300_.jpg",
+      image: "/images/find-2.jpg",
       source: "Flipkart"
     },
     {
       title: "Brass Incense Holder",
       price: "₹450",
       rating: 4.7,
-      image: "https://m.media-amazon.com/images/I/71rJ-C1+1PL._SX466_.jpg",
+      image: "/images/find-3.jpg",
       source: "Amazon"
     },
     {
         title: "Yoga Mat - Premium",
         price: "₹899",
         rating: 4.6,
-        image: "https://m.media-amazon.com/images/I/61N+jZJ+n+L._SX466_.jpg",
+        image: "/images/find-4.jpg",
         source: "Flipkart"
       }
   ];
@@ -58,6 +58,9 @@ const AffiliateTeaser: React.FC = () => {
                   src={product.image} 
                   alt={product.title} 
                   className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-110"
+                  onError={(e) => {
+                    e.currentTarget.src = "https://placehold.co/400x400/e2e8f0/1e293b?text=Image+Not+Found";
+                  }}
                 />
                 <div className={`absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-md ${product.source === 'Amazon' ? 'bg-slate-900 text-amber-400 border border-amber-400' : 'bg-blue-600 text-white'}`}>
                     {product.source}
